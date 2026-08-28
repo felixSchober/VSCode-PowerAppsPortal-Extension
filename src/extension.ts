@@ -66,6 +66,12 @@ function register(configurationManager: ConfigurationManager, workspaceFolder: v
             async (sourceControl: PowerAppsPortalSourceControl) => commandCheckout(sourceControl)
         )
     );
+    context.subscriptions.push(
+        vscode.commands.registerCommand(
+            "powerapps-portal-local-development.source-control.goToPortal",
+            async (sourceControlPane: vscode.SourceControl) => commandGoToPortal(sourceControlPane, configurationManager)
+        )
+    );
 
     console.log("[START] Initializing portal document content provider");
     context.subscriptions.push(vscode.workspace.registerTextDocumentContentProvider(POWERAPPSPORTAL_SCHEME, portalDocumentContentProvider));
@@ -141,6 +147,16 @@ async function commandCommit(sourceControlPane: vscode.SourceControl) {
             "",
             "Something really strange has happened - The source control pane went missing. Can you try to restart VsCode?"
         );
+    }
+}
+
+async function commandGoToPortal(sourceControlPane: vscode.SourceControl, configurationManager: ConfigurationManager) {
+    const sourceControl = await pickSourceControl(sourceControlPane);
+    if (sourceControl) {
+        const portalUrl = `https://${configurationManager.instanceUrl}`;
+        await vscode.env.openExternal(vscode.Uri.parse(portalUrl));
+    } else {
+        void DialogReporter.reportError("", "Could not get source control window. Please check if the extension is configured correctly.");
     }
 }
 

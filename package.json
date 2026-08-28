@@ -62,6 +62,11 @@
 				"icon": "$(discard)"
 			},
 			{
+				"command": "powerapps-portal-local-development.source-control.goToPortal",
+				"title": "PowerApps Portals: Open Portal",
+				"icon": "$(globe)"
+			},
+			{
 				"command": "powerapps-portal-local-development.configureExtension",
 				"title": "PowerApps Portals: Configure"
 			}
@@ -163,6 +168,11 @@
 				},
 				{
 					"command": "powerapps-portal-local-development.source-control.refresh",
+					"group": "navigation",
+					"when": "scmProvider == powerappsPortal"
+				},
+				{
+					"command": "powerapps-portal-local-development.source-control.goToPortal",
 					"group": "navigation",
 					"when": "scmProvider == powerappsPortal"
 				}
